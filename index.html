@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENOS XIT MAIS SENSI</title>
+<style>
+*{box-sizing:border-box}
+body{
+background:#090909;color:white;
+font-family:Arial;padding:20px;margin:0
+}
+header{
+color:#ff2020;text-align:center;
+font-size:25px;font-weight:bold;
+padding:20px 0
+}
+.card{
+background:#191919;border:1px solid #ff2020;
+border-radius:15px;padding:18px;margin:15px 0
+}
+h2{color:#ff3030}
+input,select,button{
+width:100%;padding:13px;margin:8px 0;
+border:0;border-radius:9px
+}
+button{
+background:#e50914;color:white;
+font-weight:bold;font-size:16px
+}
+.result{color:#ff4545;line-height:2}
+</style>
+</head>
+<body>
+<header>🔥 MENOS XIT MAIS SENSI</header>
+
+<div class="card">
+<h2>Gerador de Sensibilidade</h2>
+<label>Modelo do celular</label>
+<input id="celular" placeholder="Ex: Moto G23">
+<label>Estilo de jogo</label>
+<select id="estilo">
+<option value="equilibrada">Equilibrada</option>
+<option value="agressiva">Agressiva</option>
+<option value="precisao">Precisão</option>
+</select>
+<button onclick="gerar()">GERAR SENSIBILIDADE</button>
+<div id="resultado" class="result"></div>
+</div>
+
+<div class="card">
+<h2>Botão de tiro</h2>
+<input type="range" min="30" max="100" value="50"
+oninput="valor.innerText=this.value">
+Tamanho: <span id="valor">50</span>%
+</div>
+
+<script>
+function gerar(){
+const op={
+equilibrada:[180,170,160,150,100,120],
+agressiva:[195,190,180,170,110,130],
+precisao:[165,155,145,135,90,110]
+};
+const nomes=["Geral","Ponto Vermelho","Mira 2x","Mira 4x","AWM","Olhadinha"];
+let v=op[estilo.value];
+resultado.innerHTML=nomes.map((n,i)=>n+": "+v[i]).join("<br>");
+}
+</script>
+</body>
+</html>
