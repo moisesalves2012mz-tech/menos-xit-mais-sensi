@@ -240,12 +240,4 @@ function carregar(){
   const tiro=localStorage.getItem("tiro");
   if(tiro){
    $("tamanho").value=tiro;
-   $("tamanho").dispatchEvent(new Event("input"));
-  }
- }catch(e){}
-}
-
-carregar();
-</script>
-</body>
-</html>
+   $("tamanho").dispatchEvent(new Event("input"))
